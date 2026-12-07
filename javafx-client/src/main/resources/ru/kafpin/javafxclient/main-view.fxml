@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.kafpin.javafxclient.controller.MainController"
+            prefWidth="980.0" prefHeight="560.0"
+            style="-fx-background-color: #f4f6f9;">
+
+    <left>
+        <VBox spacing="10.0" prefWidth="220.0"
+              style="-fx-background-color: #ffffff; -fx-border-color: #dce1e7; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+            </padding>
+
+            <Button text="Новый" maxWidth="Infinity" onAction="#onNewClick"
+                    style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 12;"/>
+            <Button text="Редактировать" maxWidth="Infinity" onAction="#onEditClick"
+                    style="-fx-background-color: #f0f2f5; -fx-border-color: #d0d7de; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 12;"/>
+            <Button text="Удалить" maxWidth="Infinity" onAction="#onDeleteClick"
+                    style="-fx-background-color: #f0f2f5; -fx-border-color: #d0d7de; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 12;"/>
+
+            <Separator>
+                <VBox.margin>
+                    <Insets top="4.0" bottom="4.0"/>
+                </VBox.margin>
+            </Separator>
+
+            <TextField fx:id="tfId" promptText="id военнослужащего"/>
+            <Button text="Получить {id}" maxWidth="Infinity" onAction="#onFindByIdClick"
+                    style="-fx-background-color: #f0f2f5; -fx-border-color: #d0d7de; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 12;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator>
+                <VBox.margin>
+                    <Insets top="4.0" bottom="4.0"/>
+                </VBox.margin>
+            </Separator>
+
+            <TextField fx:id="tfRank" promptText="Введите звание или часть"/>
+            <Button text="По званию" maxWidth="Infinity" onAction="#onFindByRankClick"
+                    style="-fx-background-color: #f0f2f5; -fx-border-color: #d0d7de; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 12;"/>
+            <Button text="Очистить" maxWidth="Infinity" onAction="#onClearClick"
+                    style="-fx-background-color: #f0f2f5; -fx-border-color: #d0d7de; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 12;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+            </padding>
+            <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
+                    <TableColumn fx:id="colSurname" text="Фамилия" prefWidth="115.0"/>
+                    <TableColumn fx:id="colName" text="Имя" prefWidth="95.0"/>
+                    <TableColumn fx:id="colPatronymic" text="Отчество" prefWidth="115.0"/>
+                    <TableColumn fx:id="colBirthDate" text="Дата рожд." prefWidth="95.0"/>
+                    <TableColumn fx:id="colPosition" text="Должность" prefWidth="140.0"/>
+                    <TableColumn fx:id="colRank" text="Звание" prefWidth="105.0"/>
+                    <TableColumn fx:id="colAddress" text="Адрес" prefWidth="170.0"/>
+                </columns>
+                <placeholder>
+                    <Label text="Нет данных. Запустите сервер и нажмите «Очистить» для обновления."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
